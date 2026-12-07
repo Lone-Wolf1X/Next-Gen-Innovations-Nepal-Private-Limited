@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Next Gen Innovations — Staff ID Card &amp; Lanyard Studio</title>
+  <meta name="description" content="Official Employee ID Card Generator & Lanyard (Patta) Design Studio for Next Gen Innovations Nepal Private Limited.">
+  <link rel="icon" href="../logo/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="brand-top-ribbon" aria-hidden="true"></div>
+
+  <header class="studio-header">
+    <div class="studio-header-inner">
+      <div class="studio-brand">
+        <div class="studio-logo-wrap" id="headerLogoSlot" aria-hidden="true"></div>
+        <div class="studio-title-group">
+          <h1>Staff ID Card &amp; Lanyard Studio</h1>
+          <p>Next Gen Innovations Nepal Pvt. Ltd. <span class="np-sub">• नेक्स्ट जेन इनोभेसनस् नेपाल प्रा. लि.</span></p>
+        </div>
+      </div>
+
+      <div class="studio-header-actions">
+        <button type="button" class="btn btn-ghost" id="btnLoadSample">
+          <span aria-hidden="true">✨</span> Demo Fill
+        </button>
+        <button type="button" class="btn btn-outline" id="btnHeaderPrint">
+          <span aria-hidden="true">🖨️</span> Print Sheet
+        </button>
+        <a href="../index.html" class="btn btn-subtle">
+          <span aria-hidden="true">←</span> Website
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="studio-workspace">
+    <!-- ═════════════ LEFT SIDEBAR: GENERATOR FORM ═════════════ -->
+    <aside class="control-panel" aria-labelledby="form-heading">
+      <div class="panel-header">
+        <h2 id="form-heading">Configure Staff Card</h2>
+        <span class="cr80-pill">ISO CR80</span>
+      </div>
+
+      <form id="idForm" novalidate autocomplete="on">
+        <!-- CORE DETAILS -->
+        <fieldset class="control-group">
+          <legend>1. Staff Details</legend>
+
+          <!-- Photo Upload + Framing -->
+          <div class="field-block">
+            <label for="photoInput">Staff Photo</label>
+            <div class="photo-dropzone" id="photoDropzone">
+              <div class="photo-thumb-box" id="formPhotoThumb">
+                <svg class="placeholder-silhouette" viewBox="0 0 64 64" aria-hidden="true">
+                  <circle cx="32" cy="23" r="12" fill="currentColor" opacity="0.35"/>
+                  <path d="M12 56c0-11 9-18 20-18s20 7 20 18" fill="currentColor" opacity="0.25"/>
+                </svg>
+              </div>
+              <div class="photo-drop-meta">
+                <label for="photoInput" class="btn btn-soft btn-sm photo-browse-btn">
+                  <span aria-hidden="true">📷</span> Upload Photo
+                </label>
+                <span class="field-hint" id="photoStatusHint">JPG or PNG portrait • Drag &amp; drop here</span>
+                <button type="button" class="text-action-btn" id="btnRemovePhoto" hidden>Remove photo</button>
+              </div>
+              <input type="file" id="photoInput" name="photo" accept="image/*" class="visually-hidden">
+            </div>
+
+            <!-- Framing Sliders (always active when photo uploaded, helpful anytime) -->
+            <div class="photo-adjustments" id="photoAdjustments">
+              <div class="slider-row">
+                <label for="photoZoom">Zoom</label>
+                <input type="range" id="photoZoom" name="photoZoom" min="100" max="220" value="100" step="2">
+                <output id="photoZoomOut" for="photoZoom">100%</output>
+              </div>
+              <div class="slider-row">
+                <label for="photoPosX">Left / Right</label>
+                <input type="range" id="photoPosX" name="photoPosX" min="-50" max="50" value="0" step="1">
+                <output id="photoPosXOut" for="photoPosX">0</output>
+              </div>
+              <div class="slider-row">
+                <label for="photoPosY">Up / Down</label>
+                <input type="range" id="photoPosY" name="photoPosY" min="-50" max="50" value="0" step="1">
+                <output id="photoPosYOut" for="photoPosY">0</output>
+              </div>
+              <div class="frame-shape-row">
+                <span class="mini-label">Photo Frame</span>
+                <div class="pill-radios">
+                  <label class="pill-choice">
+                    <input type="radio" name="photoShape" value="circle" checked>
+                    <span>Circle</span>
+                  </label>
+                  <label class="pill-choice">
+                    <input type="radio" name="photoShape" value="rounded">
+                    <span>Rounded Rect</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Full Name -->
+          <div class="field-block">
+            <label for="staffName">Full Name <span class="req-star" aria-hidden="true">*</span></label>
+            <input
+              type="text"
+              id="staffName"
+              name="staffName"
+              required
+              maxlength="48"
+              autocomplete="name"
+              enterkeyhint="next"
+              placeholder="e.g. Abhisek Paswan"
+              aria-describedby="hint-staffName"
+              data-error="err-staffName"
+            >
+            <div id="err-staffName" class="error-msg">
+              <span role="img" aria-label="Error">⚠️</span> Please enter the employee's full name.
+            </div>
+            <span id="hint-staffName" class="field-hint">Printed in uppercase/title style on the card front</span>
+          </div>
+
+          <!-- Staff ID -->
+          <div class="field-block">
+            <label for="staffId">Staff ID <span class="req-star" aria-hidden="true">*</span></label>
+            <div class="input-with-action">
+              <input
+                type="text"
+                id="staffId"
+                name="staffId"
+                required
+                maxlength="24"
+                pattern="[A-Za-z0-9\-\/]{3,24}"
+                autocorrect="off"
+                autocapitalize="characters"
+                spellcheck="false"
+                enterkeyhint="next"
+                value="NGI-2026-001"
+                placeholder="NGI-2026-001"
+                aria-describedby="hint-staffId"
+                data-error="err-staffId"
+              >
+              <button type="button" class="btn btn-soft btn-xs" id="btnNextId" title="Auto increment Staff ID">
+                Next ID +
+              </button>
+            </div>
+            <div id="err-staffId" class="error-msg">
+              <span role="img" aria-label="Error">⚠️</span> Use 3–24 letters, numbers, or dashes (e.g. NGI-2026-001).
+            </div>
+            <span id="hint-staffId" class="field-hint">Encoded into QR verification &amp; barcode</span>
+          </div>
+
+          <!-- Designation + Department -->
+          <div class="field-grid-2">
+            <div class="field-block">
+              <label for="designation">Designation</label>
+              <input
+                type="text"
+                id="designation"
+                name="designation"
+                maxlength="42"
+                autocomplete="organization-title"
+                enterkeyhint="next"
+                value="Software Engineer"
+                placeholder="e.g. Full Stack Developer"
+              >
+            </div>
+            <div class="field-block">
+              <label for="department">Department</label>
+              <select id="department" name="department">
+                <option value="ENGINEERING & IT" selected>Engineering &amp; IT</option>
+                <option value="FINTECH SOLUTIONS">FinTech Solutions</option>
+                <option value="CLOUD & DEVOPS">Cloud &amp; DevOps</option>
+                <option value="AI & RESEARCH">AI &amp; Research</option>
+                <option value="PRODUCT & DESIGN">Product &amp; Design</option>
+                <option value="MANAGEMENT">Management</option>
+                <option value="OPERATIONS & HR">Operations &amp; HR</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Blood Group + Valid Thru -->
+          <div class="field-grid-2">
+            <div class="field-block">
+              <label for="bloodGroup">Blood Group</label>
+              <select id="bloodGroup" name="bloodGroup">
+                <option value="O+" selected>O+</option>
+                <option value="A+">A+</option>
+                <option value="B+">B+</option>
+                <option value="AB+">AB+</option>
+                <option value="O-">O-</option>
+                <option value="A-">A-</option>
+                <option value="B-">B-</option>
+                <option value="AB-">AB-</option>
+                <option value="—">Prefer not to show</option>
+              </select>
+            </div>
+            <div class="field-block">
+              <label for="validThru">Valid Thru</label>
+              <input
+                type="text"
+                id="validThru"
+                name="validThru"
+                maxlength="16"
+                value="DEC 2028"
+                placeholder="DEC 2028"
+              >
+            </div>
+          </div>
+
+          <!-- Phone + Email -->
+          <div class="field-grid-2">
+            <div class="field-block">
+              <label for="phone">Contact / Emergency</label>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                autocomplete="tel"
+                value="+977-9852860110"
+                placeholder="+977-98XXXXXXXX"
+              >
+            </div>
+            <div class="field-block">
+              <label for="email">Work Email (Optional)</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                autocomplete="email"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+                placeholder="staff@nextgeninnovations.com.np"
+                data-error="err-email"
+              >
+              <div id="err-email" class="error-msg">
+                <span role="img" aria-label="Error">⚠️</span> Enter a valid email like name@domain.com.
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- ID CARD DESIGN -->
+        <fieldset class="control-group">
+          <legend>2. ID Card Styling</legend>
+
+          <div class="field-block">
+            <span class="mini-label">Orientation</span>
+            <div class="choice-cards cols-2">
+              <label class="choice-card">
+                <input type="radio" name="orientation" value="portrait" checked>
+                <span><strong>Vertical</strong><small>54 × 85.6 mm</small></span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="orientation" value="landscape">
+                <span><strong>Horizontal</strong><small>85.6 × 54 mm</small></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field-block">
+            <span class="mini-label">ID Card Theme</span>
+            <div class="choice-cards cols-3">
+              <label class="choice-card">
+                <input type="radio" name="cardTheme" value="sky" checked>
+                <span><i class="swatch swatch-sky"></i>Sky Blue</span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="cardTheme" value="navy">
+                <span><i class="swatch swatch-navy"></i>Exec Navy</span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="cardTheme" value="minimal">
+                <span><i class="swatch swatch-minimal"></i>Minimal</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="checkbox-row">
+            <label class="check-label">
+              <input type="checkbox" id="showPunchSlot" name="showPunchSlot" checked>
+              <span>Lanyard Punch Slot</span>
+            </label>
+            <label class="check-label">
+              <input type="checkbox" id="showBarcode" name="showBarcode" checked>
+              <span>Staff ID Barcode</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- LANYARD (PATTA) DESIGN -->
+        <fieldset class="control-group">
+          <legend>3. Lanyard ("Gale Ka Patta")</legend>
+
+          <div class="field-block">
+            <span class="mini-label">Strap Theme</span>
+            <div class="choice-cards cols-3">
+              <label class="choice-card">
+                <input type="radio" name="lanyardTheme" value="navy-circuit" checked>
+                <span><i class="swatch swatch-navy"></i>Navy + Sky</span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="lanyardTheme" value="sky-corp">
+                <span><i class="swatch swatch-sky"></i>Sky Blue</span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="lanyardTheme" value="crimson-edge">
+                <span><i class="swatch swatch-crimson"></i>Crimson Edge</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field-grid-2">
+            <div class="field-block">
+              <label for="lanyardWidth">Strap Width</label>
+              <select id="lanyardWidth" name="lanyardWidth">
+                <option value="15">15 mm (Slim)</option>
+                <option value="20" selected>20 mm (Standard)</option>
+                <option value="25">25 mm (Wide)</option>
+              </select>
+            </div>
+            <div class="field-block">
+              <label for="hookFinish">Clip / Hook</label>
+              <select id="hookFinish" name="hookFinish">
+                <option value="silver" selected>Brushed Steel Clip</option>
+                <option value="matte-black">Matte Black Clip</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-block">
+            <label for="lanyardText">Ribbon Print Text / Slogan</label>
+            <input
+              type="text"
+              id="lanyardText"
+              name="lanyardText"
+              maxlength="70"
+              value="NEXT GEN  •  BUILD WHAT'S NEXT."
+              placeholder="NEXT GEN  •  BUILD WHAT'S NEXT."
+            >
+          </div>
+        </fieldset>
+
+        <!-- GENERATE CTA -->
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary btn-generate" id="btnGenerate">
+            <span aria-hidden="true">🪪</span> Generate &amp; Save ID Card
+          </button>
+          <button type="button" class="btn btn-soft" id="btnCancelEdit" hidden>
+            Cancel Edit
+          </button>
+        </div>
+      </form>
+
+      <!-- SAVED STAFF LIST -->
+      <section class="queue-section" aria-label="Generated Staff Cards">
+        <div class="queue-header">
+          <h3>Generated Cards <span class="queue-count" id="queueCount">0</span></h3>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <button type="button" class="text-action-btn" id="btnRestoreTeam" style="color:var(--primary-hover);" title="Load all 6 founders & team cards">Load Team (6)</button>
+            <button type="button" class="text-action-btn" id="btnClearQueue" hidden>Clear all</button>
+          </div>
+        </div>
+        <div class="queue-list" id="queueList">
+          <p class="queue-empty">Fill Name, Staff ID &amp; Photo above and click <strong>Generate &amp; Save ID Card</strong> to build a printable batch.</p>
+        </div>
+      </section>
+    </aside>
+
+    <!-- ═════════════ RIGHT STAGE: PREVIEWS & EXPORTS ═════════════ -->
+    <section class="preview-stage" aria-label="Live Design Preview">
+      <!-- View Tabs -->
+      <div class="stage-toolbar">
+        <div class="view-tabs" role="tablist" aria-label="Design Workspace Views">
+          <button type="button" class="view-tab active" role="tab" aria-selected="true" aria-controls="panel-cards" id="tab-cards" data-view="cards">
+            <span aria-hidden="true">🪪</span> ID Card (Front &amp; Back)
+          </button>
+          <button type="button" class="view-tab" role="tab" aria-selected="false" aria-controls="panel-lanyard" id="tab-lanyard" data-view="lanyard">
+            <span aria-hidden="true">🎗️</span> Lanyard + Hanging Mockup
+          </button>
+          <button type="button" class="view-tab" role="tab" aria-selected="false" aria-controls="panel-batch" id="tab-batch" data-view="batch">
+            <span aria-hidden="true">📦</span> Batch Sheet (<span id="batchTabCount">0</span>)
+          </button>
+        </div>
+
+        <div class="status-pill" id="liveReadyPill">
+          <span class="dot-live" aria-hidden="true"></span> Live Preview
+        </div>
+      </div>
+
+      <!-- PANEL 1: ID CARD FRONT & BACK -->
+      <div class="stage-panel active" id="panel-cards" role="tabpanel" aria-labelledby="tab-cards">
+        <div class="cards-showcase" id="cardsShowcase">
+          <div class="card-column">
+            <div class="side-label">FRONT SIDE <span class="dim-tag" id="frontDimLabel">54 × 85.6 mm</span></div>
+            <div class="id-card-frame" id="previewFront"></div>
+          </div>
+
+          <div class="card-column">
+            <div class="side-label">BACK SIDE <span class="dim-tag">QR + BARCODE VERIFICATION</span></div>
+            <div class="id-card-frame" id="previewBack"></div>
+          </div>
+        </div>
+
+        <!-- Export Bar for ID Card -->
+        <div class="export-dock">
+          <div class="export-dock-title">
+            <strong>Export High-Res ID Card</strong>
+            <span>300+ DPI Print-Ready PNGs (zero background artifacts)</span>
+          </div>
+          <div class="export-buttons">
+            <button type="button" class="btn btn-primary" id="btnDlFront">
+              <span aria-hidden="true">⬇</span> Front PNG
+            </button>
+            <button type="button" class="btn btn-primary" id="btnDlBack">
+              <span aria-hidden="true">⬇</span> Back PNG
+            </button>
+            <button type="button" class="btn btn-outline" id="btnDlBoth">
+              <span aria-hidden="true">⬇</span> Front + Back Sheet
+            </button>
+            <button type="button" class="btn btn-crimson" id="btnPrintActive">
+              <span aria-hidden="true">🖨️</span> Print Card
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 2: LANYARD (GALE KA PATTA) + HANGING MOCKUP -->
+      <div class="stage-panel" id="panel-lanyard" role="tabpanel" aria-labelledby="tab-lanyard" hidden>
+        <div class="lanyard-studio-grid">
+          <!-- Left/Top: Hanging Mockup Preview -->
+          <div class="mockup-stage-card">
+            <div class="side-label">WEARING MOCKUP <span class="dim-tag">SWIVEL HOOK + LIVE ID CARD</span></div>
+            <div class="hanging-mockup-wrap" id="hangingMockupHost"></div>
+            <div class="mockup-actions">
+              <button type="button" class="btn btn-primary" id="btnDlCombo">
+                <span aria-hidden="true">⬇</span> Download Hanging Mockup PNG
+              </button>
+            </div>
+          </div>
+
+          <!-- Right/Bottom: Flat Print-Ready Sublimation Strip (900mm x 20mm) -->
+          <div class="strip-stage-card">
+            <div class="side-label">
+              PRINT-READY LANYARD STRIP ARTWORK
+              <span class="dim-tag" id="lanyardSpecTag">900 × 20 mm • SATIN SUBLIMATION</span>
+            </div>
+
+            <div class="lanyard-strip-viewer">
+              <div class="strip-meta-row">
+                <span>✂ 45mm Stitch Zone</span>
+                <span class="center-fold-badge">⟷ Center Neck Fold (450mm • Text Flips Upright Both Sides)</span>
+                <span>✂ 45mm Stitch Zone</span>
+              </div>
+
+              <div class="strip-side-label">FRONT PRINT SIDE (OUTWARD)</div>
+              <div class="lanyard-strip-canvas-wrap" id="lanyardFrontStrip"></div>
+
+              <div class="strip-side-label" style="margin-top:16px;">BACK PRINT SIDE (INNER / REVERSIBLE)</div>
+              <div class="lanyard-strip-canvas-wrap" id="lanyardBackStrip"></div>
+            </div>
+
+            <div class="print-spec-notes">
+              <div class="spec-chip"><strong>Material:</strong> 20mm Polyester Satin / Lanyard Ribbon</div>
+              <div class="spec-chip"><strong>Printing:</strong> Dual-Side Heat Sublimation (CMYK)</div>
+              <div class="spec-chip"><strong>Hardware:</strong> Metal Swivel J-Hook + Rivet / Safety Clasp</div>
+            </div>
+
+            <div class="export-dock" style="margin-top:18px;">
+              <div class="export-dock-title">
+                <strong>Export Lanyard ("Patta") Artwork</strong>
+                <span>3600px print-ready strip PNG for printing press</span>
+              </div>
+              <div class="export-buttons">
+                <button type="button" class="btn btn-primary" id="btnDlLanyardStrip">
+                  <span aria-hidden="true">⬇</span> Download Print Strip PNG
+                </button>
+                <button type="button" class="btn btn-crimson" id="btnPrintLanyard">
+                  <span aria-hidden="true">🖨️</span> Print Lanyard Spec Sheet
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 3: BATCH QUEUE & A4 PRINT SHEET -->
+      <div class="stage-panel" id="panel-batch" role="tabpanel" aria-labelledby="tab-batch" hidden>
+        <div class="export-dock" style="margin-bottom:20px;">
+          <div class="export-dock-title">
+            <strong>All Generated Staff ID Cards</strong>
+            <span>Print multiple staff cards on A4 at exact ISO CR80 (54×85.6mm) scale</span>
+          </div>
+          <div class="export-buttons">
+            <button type="button" class="btn btn-primary" id="btnBatchPrintAll">
+              <span aria-hidden="true">🖨️</span> Print All Queued Cards
+            </button>
+          </div>
+        </div>
+        <div class="batch-grid" id="batchPreviewGrid">
+          <div class="batch-empty">
+            <p>No cards saved to batch yet. Click <strong>Generate &amp; Save ID Card</strong> on the left to add staff cards here.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Hidden Print-Only A4 Container (Rendered dynamically right before window.print()) -->
+  <section id="printSheetArea" class="print-only-area" aria-hidden="true"></section>
+
+  <!-- Toast Status Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/brand.js"></script>
+  <script src="js/qr.js"></script>
+  <script src="js/exporter.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
